@@ -1,0 +1,20 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8FAEE8"/>
+      <stop offset="100%" stop-color="#5A7BC4"/>
+    </linearGradient>
+    <linearGradient id="gem" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FFE3D9"/>
+    </linearGradient>
+  </defs>
+  <!-- Edge-to-edge background: the OS applies its own mask shape, so no
+       rounded corners are baked in here. All meaningful content stays
+       within the inner ~66% safe zone per the maskable-icon spec. -->
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <ellipse cx="256" cy="336" rx="110" ry="34" fill="#00000022"/>
+  <path d="M256 326 C 178 326, 146 304, 146 278 C 146 256, 174 242, 202 242 L 310 242 C 338 242, 366 256, 366 278 C 366 304, 334 326, 256 326 Z" fill="#FFFFFF" opacity="0.95"/>
+  <path d="M256 148 L 314 206 L 256 264 L 198 206 Z" fill="url(#gem)"/>
+  <path d="M256 148 L 314 206 L 256 234 L 198 206 Z" fill="#FF8F70"/>
+</svg>

@@ -1,0 +1,146 @@
+/* Fonts bundled locally via @fontsource (real files in node_modules, no
+   Google Fonts CDN request) — keeps the game fully offline-first and lets
+   the service worker precache them for the "PWA support" requirement.
+   Only the weights actually used are imported, to keep bundle size down. */
+@import '@fontsource/fredoka/500.css';
+@import '@fontsource/fredoka/600.css';
+@import '@fontsource/fredoka/700.css';
+@import '@fontsource/nunito/400.css';
+@import '@fontsource/nunito/600.css';
+@import '@fontsource/nunito/700.css';
+@import '@fontsource/nunito/800.css';
+
+:root {
+  /* Design tokens — kept in sync by hand with src/theme/theme.ts's
+     `palette` object (CSS can't import a .ts module directly). If you
+     change one, change the other. */
+  --color-bg: #f3effb;
+  --color-bg-deep: #e7e1f7;
+  --color-surface: #ffffff;
+  --color-primary: #7c9ce0;
+  --color-primary-dark: #5a7bc4;
+  --color-accent: #ff8f70;
+  --color-accent-dark: #e06f52;
+  --color-success: #8fe3c8;
+  --color-success-dark: #5fbe9e;
+  --color-gold: #ffcb66;
+  --color-gold-dark: #e0a93f;
+  --color-ink: #2a2a45;
+  --color-ink-soft: #5b5a78;
+  --color-ink-faint: #9a98b8;
+  --color-danger: #e06b7a;
+
+  --font-display: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  --font-body: 'Nunito', system-ui, sans-serif;
+
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 32px;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 8px 24px rgba(42, 42, 69, 0.12);
+  --shadow-lifted: 0 16px 40px rgba(42, 42, 69, 0.18);
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  /* Portrait, app-like: no text selection, no pull-to-refresh, no
+     accidental double-tap zoom while swiping puzzle pieces. */
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-x pan-y;
+  overflow: hidden;
+}
+
+#root {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  /* Respect notches / gesture bars on real devices. */
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  overflow: hidden;
+}
+
+canvas {
+  touch-action: none;
+  display: block;
+  outline: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  margin: 0;
+}
+
+/* Boot splash — see index.html. Removed once React mounts. */
+#boot-splash {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: linear-gradient(180deg, #f3effb 0%, #e7e1f7 100%);
+  z-index: 9999;
+}
+
+.boot-orb {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff, #7c9ce0 65%, #5a7bc4 100%);
+  box-shadow: 0 12px 30px rgba(124, 156, 224, 0.45);
+  animation: boot-float 1.8s ease-in-out infinite;
+}
+
+.boot-title {
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  color: #5b5a78;
+}
+
+@keyframes boot-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+#root.app-mounted ~ #boot-splash,
+.boot-splash-hidden {
+  display: none;
+}

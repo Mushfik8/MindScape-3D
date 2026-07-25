@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>MindScape 3D — Relaxing 3D Puzzles</title>
+    <meta name="description" content="A relaxing 3D brain puzzle game. Tap, swipe, and rotate your way through handcrafted floating-island worlds." />
+    <meta name="theme-color" content="#7C9CE0" />
+    <meta name="color-scheme" content="light" />
+
+    <!-- iOS PWA / status bar behaviour -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="MindScape" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <link rel="icon" href="./icons/icon-192.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.svg" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <!-- Boot splash: pure CSS, shown instantly before the JS bundle (and its
+         WebGL scene) finishes parsing. Removed by main.tsx once React mounts. -->
+    <div id="boot-splash" aria-hidden="true">
+      <div class="boot-orb"></div>
+      <div class="boot-title">MindScape 3D</div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
